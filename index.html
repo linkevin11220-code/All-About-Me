@@ -64,7 +64,7 @@
       <h2 class="section-title editable">Who I Am</h2>
       <div class="about-card">
         <p class="editable">Hi! I'm Your Name. I built this website from scratch using HTML, CSS, and JavaScript.</p>
-        <p class="editable">Tap "Edit Page" in the bottom-right corner to rewrite any text directly from your browser.</p>
+        <p class="editable">Tap "Edit Page" in the bottom-right corner and enter the PIN to rewrite any text directly.</p>
       </div>
     </section>
     <section id="interests">
@@ -103,12 +103,13 @@
     </footer>
   </div>
   <div class="edit-toolbar">
-    <button class="tool-btn btn-edit" id="edit-btn" onclick="toggleEdit(true)">Edit Page</button>
+    <button class="tool-btn btn-edit" id="edit-btn" onclick="unlockEdit()">Edit Page</button>
     <button class="tool-btn btn-save" id="save-btn" onclick="saveChanges()">Save Changes</button>
     <button class="tool-btn btn-export" id="export-btn" onclick="downloadUpdatedHTML()">Download Code</button>
     <button class="tool-btn btn-reset" id="reset-btn" onclick="resetChanges()">Reset</button>
   </div>
   <script>
+    const ADMIN_PIN = "NotKev";
     const pageContent = document.getElementById("page-content");
     const editBtn = document.getElementById("edit-btn");
     const saveBtn = document.getElementById("save-btn");
@@ -118,6 +119,14 @@
       const saved = localStorage.getItem("allAboutMeSaved");
       if (saved) pageContent.innerHTML = saved;
     };
+    function unlockEdit() {
+      const entered = prompt("Enter PIN to edit:");
+      if (entered === ADMIN_PIN) {
+        toggleEdit(true);
+      } else if (entered !== null) {
+        alert("Incorrect PIN.");
+      }
+    }
     function toggleEdit(isEditing) {
       document.body.classList.toggle("editing", isEditing);
       document.querySelectorAll(".editable").forEach(el => el.contentEditable = isEditing);
