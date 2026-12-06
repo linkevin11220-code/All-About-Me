@@ -5,326 +5,155 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All About Me</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: #090d16;
-      color: #f8fafc;
-      line-height: 1.6;
-    }
-
-    /* Navigation */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.1rem 8%;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #38bdf8;
-      text-decoration: none;
-    }
-
-    .nav-links a {
-      color: #cbd5e1;
-      text-decoration: none;
-      margin-left: 1.5rem;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: #38bdf8;
-    }
-
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      padding: 5.5rem 8% 4rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .avatar {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: white;
-      margin: 0 auto 1.5rem;
-      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
-    }
-
-    .hero h1 {
-      font-size: 2.8rem;
-      margin-bottom: 0.75rem;
-      line-height: 1.15;
-    }
-
-    .hero h1 span {
-      color: #38bdf8;
-    }
-
-    .hero p {
-      color: #94a3b8;
-      font-size: 1.15rem;
-      margin-bottom: 2rem;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 0.8rem 1.6rem;
-      border-radius: 8px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      font-size: 0.95rem;
-      transition: transform 0.15s, background 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: #3b82f6;
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: #2563eb;
-    }
-
-    .btn-secondary {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #334155;
-    }
-
-    .btn-secondary:hover {
-      border-color: #38bdf8;
-    }
-
-    /* Shared Section Layout */
-    section {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 3.5rem 8%;
-    }
-
-    .section-title {
-      font-size: 1.8rem;
-      margin-bottom: 1.5rem;
-      color: #f8fafc;
-      border-left: 4px solid #38bdf8;
-      padding-left: 0.85rem;
-    }
-
-    /* About Box */
-    .about-card {
-      background: #111827;
-      border: 1px solid #1e293b;
-      border-radius: 14px;
-      padding: 2rem;
-      color: #cbd5e1;
-      font-size: 1.05rem;
-    }
-
-    .about-card p + p {
-      margin-top: 1rem;
-    }
-
-    /* Interests & Favorites Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: #111827;
-      border: 1px solid #1e293b;
-      border-radius: 14px;
-      padding: 1.75rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .card:hover {
-      border-color: #38bdf8;
-      transform: translateY(-3px);
-    }
-
-    .card-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.1);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }
-
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-      color: #f8fafc;
-    }
-
-    .card p {
-      color: #94a3b8;
-      font-size: 0.95rem;
-    }
-
-    /* Social / Connect Section */
-    .connect-box {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 2.5rem 2rem;
-      text-align: center;
-    }
-
-    .connect-box p {
-      color: #94a3b8;
-      margin-bottom: 1.5rem;
-    }
-
-    #copy-status {
-      margin-top: 0.75rem;
-      font-size: 0.85rem;
-      color: #34d399;
-      min-height: 1.2rem;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: #64748b;
-      border-top: 1px solid #1e293b;
-      font-size: 0.9rem;
-      margin-top: 2rem;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #090d16; color: #f8fafc; line-height: 1.6; }
+    nav { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 8%; background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #1e293b; }
+    .logo { font-size: 1.25rem; font-weight: 800; color: #38bdf8; text-decoration: none; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; font-weight: 500; }
+    .hero { text-align: center; padding: 5rem 8% 3.5rem; max-width: 800px; margin: 0 auto; }
+    .avatar { width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 800; color: white; margin: 0 auto 1.25rem; }
+    .hero h1 { font-size: 2.6rem; margin-bottom: 0.75rem; line-height: 1.15; }
+    .hero h1 span { color: #38bdf8; }
+    .hero p { color: #94a3b8; font-size: 1.1rem; margin-bottom: 1.75rem; }
+    .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; font-size: 0.95rem; }
+    .btn-primary { background: #3b82f6; color: white; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    section { max-width: 1000px; margin: 0 auto; padding: 3rem 8%; }
+    .section-title { font-size: 1.7rem; margin-bottom: 1.25rem; border-left: 4px solid #38bdf8; padding-left: 0.85rem; }
+    .about-card, .card { background: #111827; border: 1px solid #1e293b; border-radius: 14px; padding: 1.75rem; color: #cbd5e1; }
+    .about-card p + p { margin-top: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .card-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #38bdf8; background: rgba(56, 189, 248, 0.1); padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: #f8fafc; }
+    .card p { color: #94a3b8; font-size: 0.95rem; }
+    .connect-box { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 14px; padding: 2.25rem 1.75rem; text-align: center; }
+    .connect-box p { color: #94a3b8; margin-bottom: 1.25rem; }
+    #copy-status { margin-top: 0.75rem; font-size: 0.85rem; color: #34d399; min-height: 1.2rem; }
+    footer { text-align: center; padding: 2rem 1rem; color: #64748b; border-top: 1px solid #1e293b; font-size: 0.9rem; margin-top: 2rem; }
+    body.editing .editable { outline: 2px dashed #38bdf8; outline-offset: 4px; border-radius: 6px; cursor: text; }
+    .edit-toolbar { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; gap: 8px; flex-wrap: wrap; background: #1e293b; border: 1px solid #334155; padding: 10px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+    .tool-btn { padding: 0.55rem 0.9rem; border-radius: 8px; border: none; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: white; }
+    .btn-edit { background: #3b82f6; }
+    .btn-save { background: #10b981; display: none; }
+    .btn-export { background: #8b5cf6; display: none; }
+    .btn-reset { background: #ef4444; display: none; }
   </style>
 </head>
 <body>
-
-  <!-- Top Navigation -->
-  <nav>
-    <a href="#" class="logo">About Me</a>
-    <div class="nav-links">
-      <a href="#about">Bio</a>
-      <a href="#interests">Interests</a>
-      <a href="#connect">Connect</a>
-    </div>
-  </nav>
-
-  <!-- Hero Banner -->
-  <header class="hero">
-    <div class="avatar">ME</div>
-    <h1>Hey, I'm <span>Your Name</span></h1>
-    <p>Welcome to my corner of the internet. Here is a quick look at who I am, what I like to build, and my favorite things.</p>
-    <div class="btn-group">
-      <a href="#about" class="btn btn-primary">Read My Story</a>
-      <a href="#interests" class="btn btn-secondary">My Favorites</a>
-    </div>
-  </header>
-
-  <!-- About Me Section -->
-  <section id="about">
-    <h2 class="section-title">Who I Am</h2>
-    <div class="about-card">
-      <p>Hi! I'm <strong>Your Name</strong>. I built this website from scratch using HTML, CSS, and JavaScript.</p>
-      <p>Replace this paragraph with a few sentences about yourself—where you're from, what you're currently working on, or what you enjoy doing in your free time.</p>
-    </div>
-  </section>
-
-  <!-- Interests & Favorites Section -->
-  <section id="interests">
-    <h2 class="section-title">What I'm Into</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="card-tag">Hobby 01</span>
-        <h3>Gaming & Tech</h3>
-        <p>Write about your favorite games, setups, or tech projects you enjoy exploring.</p>
+  <div id="page-content">
+    <nav>
+      <a href="#" class="logo editable">About Me</a>
+      <div class="nav-links">
+        <a href="#about">Bio</a>
+        <a href="#interests">Interests</a>
+        <a href="#connect">Connect</a>
       </div>
-      <div class="card">
-        <span class="card-tag">Hobby 02</span>
-        <h3>Coding & Building</h3>
-        <p>Share what you're learning to code—like websites, bots, or custom scripts.</p>
-      </div>
-      <div class="card">
-        <span class="card-tag">Favorites</span>
-        <h3>Music, Movies & Rides</h3>
-        <p>List your favorite songs, movies, cars, or places you like to visit.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Connect Section -->
-  <section id="connect">
-    <h2 class="section-title">Connect With Me</h2>
-    <div class="connect-box">
-      <p>Want to reach out or add me online? Copy my username or check out my links below.</p>
+    </nav>
+    <header class="hero">
+      <div class="avatar editable">ME</div>
+      <h1>Hey, I'm <span class="editable">Your Name</span></h1>
+      <p class="editable">Welcome to my corner of the internet. Here is a quick look at who I am and my favorite things.</p>
       <div class="btn-group">
-        <button class="btn btn-primary" onclick="copyUsername()">Copy Discord Username</button>
-        <a href="https://github.com" target="_blank" class="btn btn-secondary">My GitHub</a>
+        <a href="#about" class="btn btn-primary">Read My Story</a>
+        <a href="#interests" class="btn btn-secondary">My Favorites</a>
       </div>
-      <div id="copy-status"></div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2026 Your Name. Coded from scratch.</p>
-  </footer>
-
-  <!-- Interactive JavaScript -->
+    </header>
+    <section id="about">
+      <h2 class="section-title editable">Who I Am</h2>
+      <div class="about-card">
+        <p class="editable">Hi! I'm Your Name. I built this website from scratch using HTML, CSS, and JavaScript.</p>
+        <p class="editable">Tap "Edit Page" in the bottom-right corner to rewrite any text directly from your browser.</p>
+      </div>
+    </section>
+    <section id="interests">
+      <h2 class="section-title editable">What I'm Into</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="card-tag editable">Hobby 01</span>
+          <h3 class="editable">Gaming & Tech</h3>
+          <p class="editable">Write about your favorite games, setups, or tech projects you enjoy exploring.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag editable">Hobby 02</span>
+          <h3 class="editable">Coding & Building</h3>
+          <p class="editable">Share what you're learning to code—like websites, bots, or custom scripts.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag editable">Favorites</span>
+          <h3 class="editable">Music, Movies & Rides</h3>
+          <p class="editable">List your favorite songs, movies, cars, or places you like to visit.</p>
+        </div>
+      </div>
+    </section>
+    <section id="connect">
+      <h2 class="section-title editable">Connect With Me</h2>
+      <div class="connect-box">
+        <p class="editable">Want to reach out or add me online? Copy my username or check out my links below.</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="copyUsername()">Copy Discord: <span id="discord-handle" class="editable">your_username</span></button>
+          <a href="https://github.com" target="_blank" class="btn btn-secondary">My GitHub</a>
+        </div>
+        <div id="copy-status"></div>
+      </div>
+    </section>
+    <footer>
+      <p class="editable">&copy; 2026 Your Name. Coded from scratch.</p>
+    </footer>
+  </div>
+  <div class="edit-toolbar">
+    <button class="tool-btn btn-edit" id="edit-btn" onclick="toggleEdit(true)">Edit Page</button>
+    <button class="tool-btn btn-save" id="save-btn" onclick="saveChanges()">Save Changes</button>
+    <button class="tool-btn btn-export" id="export-btn" onclick="downloadUpdatedHTML()">Download Code</button>
+    <button class="tool-btn btn-reset" id="reset-btn" onclick="resetChanges()">Reset</button>
+  </div>
   <script>
+    const pageContent = document.getElementById("page-content");
+    const editBtn = document.getElementById("edit-btn");
+    const saveBtn = document.getElementById("save-btn");
+    const exportBtn = document.getElementById("export-btn");
+    const resetBtn = document.getElementById("reset-btn");
+    window.onload = () => {
+      const saved = localStorage.getItem("allAboutMeSaved");
+      if (saved) pageContent.innerHTML = saved;
+    };
+    function toggleEdit(isEditing) {
+      document.body.classList.toggle("editing", isEditing);
+      document.querySelectorAll(".editable").forEach(el => el.contentEditable = isEditing);
+      editBtn.style.display = isEditing ? "none" : "inline-block";
+      saveBtn.style.display = isEditing ? "inline-block" : "none";
+      exportBtn.style.display = isEditing ? "inline-block" : "none";
+      resetBtn.style.display = isEditing ? "inline-block" : "none";
+    }
+    function saveChanges() {
+      toggleEdit(false);
+      localStorage.setItem("allAboutMeSaved", pageContent.innerHTML);
+      alert("Saved! To update your live site for everyone, tap Edit Page -> Download Code and paste it into GitHub.");
+    }
+    function resetChanges() {
+      if (confirm("Reset back to the original GitHub version?")) {
+        localStorage.removeItem("allAboutMeSaved");
+        location.reload();
+      }
+    }
     function copyUsername() {
-      const username = "your_username"; // Replace with your actual username
+      if (document.body.classList.contains("editing")) return;
+      const username = document.getElementById("discord-handle").textContent.trim();
       navigator.clipboard.writeText(username);
       const status = document.getElementById("copy-status");
       status.textContent = "Copied '" + username + "' to clipboard!";
-      setTimeout(() => {
-        status.textContent = "";
-      }, 3000);
+      setTimeout(() => status.textContent = "", 3000);
+    }
+    function downloadUpdatedHTML() {
+      toggleEdit(false);
+      const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHTML], { type: "text/html" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "index.html";
+      link.click();
     }
   </script>
-
 </body>
 </html>
