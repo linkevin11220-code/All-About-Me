@@ -3,33 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
+  <title>All About Me</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: #0f172a;
+      background-color: #090d16;
       color: #f8fafc;
       line-height: 1.6;
     }
 
-    /* Navigation Bar */
+    /* Navigation */
     nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.25rem 8%;
-      background: #1e293b;
-      border-bottom: 1px solid #334155;
+      padding: 1.1rem 8%;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1e293b;
     }
 
     .logo {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: #38bdf8;
       text-decoration: none;
@@ -39,25 +47,46 @@
       color: #cbd5e1;
       text-decoration: none;
       margin-left: 1.5rem;
+      font-size: 0.95rem;
       font-weight: 500;
+      transition: color 0.2s;
     }
 
     .nav-links a:hover {
       color: #38bdf8;
     }
 
-    /* Main Hero Banner */
+    /* Hero Section */
     .hero {
       text-align: center;
-      padding: 5rem 8% 4rem;
+      padding: 5.5rem 8% 4rem;
       max-width: 800px;
       margin: 0 auto;
     }
 
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: white;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+    }
+
     .hero h1 {
       font-size: 2.8rem;
-      margin-bottom: 1rem;
-      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      line-height: 1.15;
+    }
+
+    .hero h1 span {
+      color: #38bdf8;
     }
 
     .hero p {
@@ -66,56 +95,149 @@
       margin-bottom: 2rem;
     }
 
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
     .btn {
-      display: inline-block;
-      background: #3b82f6;
-      color: white;
-      padding: 0.85rem 1.75rem;
+      padding: 0.8rem 1.6rem;
       border-radius: 8px;
-      text-decoration: none;
       font-weight: 600;
-      border: none;
+      text-decoration: none;
       cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s, background 0.2s;
     }
 
     .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-primary:hover {
       background: #2563eb;
     }
 
-    /* Content Cards */
+    .btn-secondary {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+
+    .btn-secondary:hover {
+      border-color: #38bdf8;
+    }
+
+    /* Shared Section Layout */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3.5rem 8%;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #f8fafc;
+      border-left: 4px solid #38bdf8;
+      padding-left: 0.85rem;
+    }
+
+    /* About Box */
+    .about-card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 2rem;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    .about-card p + p {
+      margin-top: 1rem;
+    }
+
+    /* Interests & Favorites Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.5rem;
-      padding: 2rem 8% 5rem;
-      max-width: 1100px;
-      margin: 0 auto;
     }
 
     .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
       padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: #38bdf8;
+      transform: translateY(-3px);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
     }
 
     .card h3 {
-      color: #38bdf8;
+      font-size: 1.2rem;
       margin-bottom: 0.5rem;
+      color: #f8fafc;
     }
 
     .card p {
-      color: #cbd5e1;
+      color: #94a3b8;
       font-size: 0.95rem;
+    }
+
+    /* Social / Connect Section */
+    .connect-box {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .connect-box p {
+      color: #94a3b8;
+      margin-bottom: 1.5rem;
+    }
+
+    #copy-status {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: #34d399;
+      min-height: 1.2rem;
     }
 
     /* Footer */
     footer {
       text-align: center;
-      padding: 2rem;
+      padding: 2.5rem 1rem;
       color: #64748b;
       border-top: 1px solid #1e293b;
       font-size: 0.9rem;
+      margin-top: 2rem;
     }
   </style>
 </head>
@@ -123,46 +245,84 @@
 
   <!-- Top Navigation -->
   <nav>
-    <a href="#" class="logo">MySite</a>
+    <a href="#" class="logo">About Me</a>
     <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">Bio</a>
+      <a href="#interests">Interests</a>
+      <a href="#connect">Connect</a>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <h1>Welcome to My Website</h1>
-    <p>This site is coded from scratch with HTML, CSS, and JavaScript. Edit any text or style directly in your code.</p>
-    <button class="btn" onclick="sayHello()">Click Me</button>
+  <!-- Hero Banner -->
+  <header class="hero">
+    <div class="avatar">ME</div>
+    <h1>Hey, I'm <span>Your Name</span></h1>
+    <p>Welcome to my corner of the internet. Here is a quick look at who I am, what I like to build, and my favorite things.</p>
+    <div class="btn-group">
+      <a href="#about" class="btn btn-primary">Read My Story</a>
+      <a href="#interests" class="btn btn-secondary">My Favorites</a>
+    </div>
+  </header>
+
+  <!-- About Me Section -->
+  <section id="about">
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-card">
+      <p>Hi! I'm <strong>Your Name</strong>. I built this website from scratch using HTML, CSS, and JavaScript.</p>
+      <p>Replace this paragraph with a few sentences about yourself—where you're from, what you're currently working on, or what you enjoy doing in your free time.</p>
+    </div>
   </section>
 
-  <!-- Info Cards -->
-  <section id="features" class="grid">
-    <div class="card">
-      <h3>Card One</h3>
-      <p>Add details, rules, links, or updates in this box.</p>
+  <!-- Interests & Favorites Section -->
+  <section id="interests">
+    <h2 class="section-title">What I'm Into</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="card-tag">Hobby 01</span>
+        <h3>Gaming & Tech</h3>
+        <p>Write about your favorite games, setups, or tech projects you enjoy exploring.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Hobby 02</span>
+        <h3>Coding & Building</h3>
+        <p>Share what you're learning to code—like websites, bots, or custom scripts.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Favorites</span>
+        <h3>Music, Movies & Rides</h3>
+        <p>List your favorite songs, movies, cars, or places you like to visit.</p>
+      </div>
     </div>
-    <div class="card">
-      <h3>Card Two</h3>
-      <p>Customize the colors in the &lt;style&gt; section at the top.</p>
-    </div>
-    <div class="card">
-      <h3>Card Three</h3>
-      <p>Copy and paste more .card blocks to expand your layout.</p>
+  </section>
+
+  <!-- Connect Section -->
+  <section id="connect">
+    <h2 class="section-title">Connect With Me</h2>
+    <div class="connect-box">
+      <p>Want to reach out or add me online? Copy my username or check out my links below.</p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="copyUsername()">Copy Discord Username</button>
+        <a href="https://github.com" target="_blank" class="btn btn-secondary">My GitHub</a>
+      </div>
+      <div id="copy-status"></div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 MySite. Built with code.</p>
+    <p>&copy; 2026 Your Name. Coded from scratch.</p>
   </footer>
 
-  <!-- JavaScript -->
+  <!-- Interactive JavaScript -->
   <script>
-    function sayHello() {
-      alert("Your JavaScript is working!");
+    function copyUsername() {
+      const username = "your_username"; // Replace with your actual username
+      navigator.clipboard.writeText(username);
+      const status = document.getElementById("copy-status");
+      status.textContent = "Copied '" + username + "' to clipboard!";
+      setTimeout(() => {
+        status.textContent = "";
+      }, 3000);
     }
   </script>
 
