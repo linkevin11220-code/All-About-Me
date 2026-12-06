@@ -3,162 +3,168 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visual Website Builder</title>
+  <title>My Website</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { display: flex; height: 100vh; background: #0f172a; color: #f8fafc; overflow: hidden; }
-    
-    /* Left Sidebar Controls */
-    .sidebar {
-      width: 280px; background: #1e293b; border-right: 1px solid #334155;
-      padding: 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
     }
-    .sidebar h2 { font-size: 1.1rem; color: #38bdf8; margin-bottom: 4px; }
-    .sidebar p { font-size: 0.8rem; color: #94a3b8; margin-bottom: 8px; }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 8%;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    /* Main Hero Banner */
+    .hero {
+      text-align: center;
+      padding: 5rem 8% 4rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
     .btn {
-      background: #334155; color: white; border: 1px solid #475569; padding: 10px 14px;
-      border-radius: 8px; cursor: pointer; font-size: 0.9rem; text-align: left; font-weight: 500;
-    }
-    .btn:hover { background: #3b82f6; border-color: #3b82f6; }
-    .btn-primary { background: #10b981; border-color: #10b981; text-align: center; font-weight: bold; margin-top: auto; }
-    .btn-primary:hover { background: #059669; }
-    .btn-danger { background: #ef4444; border-color: #ef4444; text-align: center; }
-
-    .color-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; margin-top: 6px; }
-    input[type="color"] { border: none; width: 36px; height: 28px; cursor: pointer; background: none; }
-
-    /* Live Website Canvas */
-    .canvas-wrap { flex: 1; padding: 24px; overflow-y: auto; background: #0b1120; }
-    #canvas {
-      max-width: 960px; margin: 0 auto; min-height: 85vh; background: #ffffff; color: #0f172a;
-      border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      display: inline-block;
+      background: #3b82f6;
+      color: white;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
     }
 
-    /* Editable Block Wrapper */
-    .block { position: relative; border: 2px dashed transparent; transition: 0.15s; }
-    .block:hover { border-color: #3b82f6; }
-    .delete-btn {
-      position: absolute; top: 8px; right: 8px; background: #ef4444; color: white;
-      border: none; border-radius: 6px; padding: 4px 10px; font-size: 0.75rem;
-      cursor: pointer; display: none; z-index: 10;
+    .btn:hover {
+      background: #2563eb;
     }
-    .block:hover .delete-btn { display: block; }
-    [contenteditable="true"]:focus { outline: 2px solid #3b82f6; border-radius: 4px; }
 
-    /* Pre-built Section Styles */
-    .sec-nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; background: #1e293b; color: white; }
-    .sec-hero { text-align: center; padding: 70px 24px; background: #f1f5f9; }
-    .sec-hero h1 { font-size: 2.4rem; margin-bottom: 12px; }
-    .sec-hero p { font-size: 1.1rem; color: #475569; max-width: 600px; margin: 0 auto 24px; }
-    .hero-cta { display: inline-block; padding: 12px 28px; background: #3b82f6; color: white; border-radius: 8px; font-weight: bold; text-decoration: none; }
-    .sec-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding: 40px 32px; }
-    .card-item { padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px; }
-    .sec-text { padding: 40px 32px; line-height: 1.6; }
-    .sec-footer { text-align: center; padding: 24px; background: #0f172a; color: #94a3b8; font-size: 0.85rem; }
+    /* Content Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem 8% 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .card h3 {
+      color: #38bdf8;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Builder Controls -->
-  <div class="sidebar">
-    <h2>Site Builder</h2>
-    <p>Tap a block to add it, then tap any text on the page to edit it.</p>
-    
-    <button class="btn" onclick="addBlock('nav')">+ Navigation Bar</button>
-    <button class="btn" onclick="addBlock('hero')">+ Hero Banner</button>
-    <button class="btn" onclick="addBlock('cards')">+ 3-Column Feature Cards</button>
-    <button class="btn" onclick="addBlock('text')">+ Text Section</button>
-    <button class="btn" onclick="addBlock('footer')">+ Footer</button>
-
-    <div class="color-row">
-      <span>Page Background</span>
-      <input type="color" value="#ffffff" onchange="document.getElementById('canvas').style.background = this.value">
+  <!-- Top Navigation -->
+  <nav>
+    <a href="#" class="logo">MySite</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </div>
-    <div class="color-row">
-      <span>Page Text Color</span>
-      <input type="color" value="#0f172a" onchange="document.getElementById('canvas').style.color = this.value">
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Welcome to My Website</h1>
+    <p>This site is coded from scratch with HTML, CSS, and JavaScript. Edit any text or style directly in your code.</p>
+    <button class="btn" onclick="sayHello()">Click Me</button>
+  </section>
+
+  <!-- Info Cards -->
+  <section id="features" class="grid">
+    <div class="card">
+      <h3>Card One</h3>
+      <p>Add details, rules, links, or updates in this box.</p>
     </div>
+    <div class="card">
+      <h3>Card Two</h3>
+      <p>Customize the colors in the &lt;style&gt; section at the top.</p>
+    </div>
+    <div class="card">
+      <h3>Card Three</h3>
+      <p>Copy and paste more .card blocks to expand your layout.</p>
+    </div>
+  </section>
 
-    <button class="btn btn-danger" onclick="clearCanvas()">Clear Page</button>
-    <button class="btn btn-primary" onclick="exportWebsite()">Export Final Website</button>
-  </div>
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 MySite. Built with code.</p>
+  </footer>
 
-  <!-- Live Editable Canvas -->
-  <div class="canvas-wrap">
-    <div id="canvas"></div>
-  </div>
-
+  <!-- JavaScript -->
   <script>
-    const canvas = document.getElementById('canvas');
-
-    const templates = {
-      nav: `<div class="sec-nav"><strong contenteditable="true">MyBrand</strong><div contenteditable="true">Home &nbsp;&nbsp; About &nbsp;&nbsp; Contact</div></div>`,
-      hero: `<div class="sec-hero"><h1 contenteditable="true">Welcome to My Website</h1><p contenteditable="true">Tap this text to write your own headline, description, or announcement.</p><a href="#" class="hero-cta" contenteditable="true">Get Started</a></div>`,
-      cards: `<div class="sec-cards"><div class="card-item"><h3 contenteditable="true">Feature One</h3><p contenteditable="true">Describe your first feature or rule here.</p></div><div class="card-item"><h3 contenteditable="true">Feature Two</h3><p contenteditable="true">Describe your second feature or service here.</p></div><div class="card-item"><h3 contenteditable="true">Feature Three</h3><p contenteditable="true">Describe your third highlight here.</p></div></div>`,
-      text: `<div class="sec-text"><h2 contenteditable="true">Section Title</h2><p contenteditable="true">Write your paragraph here. Everything on this page can be edited directly without touching code.</p></div>`,
-      footer: `<div class="sec-footer" contenteditable="true">© 2026 My Website. All rights reserved.</div>`
-    };
-
-    function addBlock(type) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'block';
-      wrapper.innerHTML = `<button class="delete-btn" onclick="this.parentElement.remove(); saveWork();">Delete</button>` + templates[type];
-      canvas.appendChild(wrapper);
-      saveWork();
-    }
-
-    function saveWork() {
-      localStorage.setItem('savedSiteHTML', canvas.innerHTML);
-    }
-
-    function clearCanvas() {
-      if (confirm('Clear all sections?')) {
-        canvas.innerHTML = '';
-        saveWork();
-      }
-    }
-
-    canvas.addEventListener('input', saveWork);
-
-    // Load saved progress or starter layout
-    window.onload = () => {
-      const saved = localStorage.getItem('savedSiteHTML');
-      if (saved && saved.trim() !== '') {
-        canvas.innerHTML = saved;
-      } else {
-        addBlock('nav');
-        addBlock('hero');
-        addBlock('cards');
-        addBlock('footer');
-      }
-    };
-
-    // Export clean HTML without the builder sidebar
-    function exportWebsite() {
-      const clone = canvas.cloneNode(true);
-      clone.querySelectorAll('.delete-btn').forEach(btn => btn.remove());
-      clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
-      
-      const cleanStyles = document.querySelector('style').innerHTML;
-      const finalHTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
-  <style>${cleanStyles} body { display: block; height: auto; overflow: auto; background: ${canvas.style.background || '#ffffff'}; }</style>
-</head>
-<body>
-  ${clone.innerHTML}
-</body>
-</html>`;
-
-      const blob = new Blob([finalHTML], { type: 'text/html' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'index.html';
-      link.click();
+    function sayHello() {
+      alert("Your JavaScript is working!");
     }
   </script>
+
 </body>
 </html>
