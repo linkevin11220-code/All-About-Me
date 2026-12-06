@@ -35,7 +35,6 @@
     .lnk-edit { background: #0ea5e9; }
     .lnk-del { background: #ef4444; }
     body.editing .lnk-ctrl { display: inline-block; }
-    #copy-status { margin-top: 0.75rem; font-size: 0.85rem; color: #34d399; min-height: 1.2rem; }
     footer { text-align: center; padding: 2rem 1rem; color: #64748b; border-top: 1px solid #1e293b; font-size: 0.9rem; margin-top: 2rem; }
     body.editing .editable { outline: 2px dashed #38bdf8; outline-offset: 4px; border-radius: 6px; cursor: text; }
     .edit-toolbar { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; gap: 8px; flex-wrap: wrap; background: #1e293b; border: 1px solid #334155; padding: 10px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
@@ -96,16 +95,14 @@
     <section id="connect">
       <h2 class="section-title editable">Connect With Me</h2>
       <div class="connect-box">
-        <p class="editable">Want to reach out or add me online? Copy my username or check out my links below.</p>
+        <p class="editable">Want to reach out or check out my socials? Use my links below.</p>
         <div class="btn-group" id="links-list">
-          <button class="btn btn-primary" onclick="copyUsername()">Copy Discord: <span id="discord-handle" class="editable">therealkevin2d811.</span></button>
           <div class="link-item">
             <a href="https://github.com" target="_blank" class="btn btn-secondary">My GitHub</a>
             <button class="lnk-ctrl lnk-edit" onclick="editLink(this)">Edit</button>
             <button class="lnk-ctrl lnk-del" onclick="this.parentElement.remove()">×</button>
           </div>
         </div>
-        <div id="copy-status"></div>
       </div>
     </section>
     <footer><p class="editable">&copy; 2026 Kevin. Coded from scratch.</p></footer>
@@ -129,6 +126,9 @@
       const saved = localStorage.getItem("allAboutMeSaved");
       if (saved) {
         pageContent.innerHTML = saved;
+        document.querySelectorAll("#connect button[onclick*='copyUsername']").forEach(b => b.remove());
+        const status = document.getElementById("copy-status");
+        if (status) status.remove();
         document.querySelectorAll("#connect a").forEach(a => {
           if (a.parentElement.classList.contains("link-item")) return;
           const wrap = document.createElement("div");
@@ -185,14 +185,6 @@
         localStorage.removeItem("allAboutMeSaved");
         location.reload();
       }
-    }
-    function copyUsername() {
-      if (document.body.classList.contains("editing")) return;
-      const u = document.getElementById("discord-handle").textContent.trim();
-      navigator.clipboard.writeText(u);
-      const s = document.getElementById("copy-status");
-      s.textContent = "Copied '" + u + "' to clipboard!";
-      setTimeout(() => s.textContent = "", 3000);
     }
     function downloadUpdatedHTML() {
       toggleEdit(false);
